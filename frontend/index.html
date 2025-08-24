@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text-to-Speech Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Text-to-Speech Converter</h1>
+            <p>Convert your text to natural-sounding speech using AI</p>
+        </header>
+
+        <main>
+            <form id="ttsForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="textInput">Text to Convert:</label>
+                    <textarea 
+                        id="textInput" 
+                        name="text" 
+                        placeholder="Enter the text you want to convert to speech..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="languageSelect">Language:</label>
+                        <select id="languageSelect" name="language" required>
+                            <option value="">Select a language...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="voiceFile">Reference Voice (Optional):</label>
+                        <input 
+                            type="file" 
+                            id="voiceFile" 
+                            name="voice_sample" 
+                            accept=".wav"
+                            title="Upload a WAV file to clone the voice"
+                        >
+                        <small>Upload a WAV file to clone the voice style</small>
+                    </div>
+                </div>
+
+                <button type="submit" id="generateBtn" class="generate-btn">
+                    <span class="btn-text">Generate Speech</span>
+                    <span class="btn-loader" style="display: none;">🔄 Processing...</span>
+                </button>
+            </form>
+
+            <div id="resultSection" class="result-section" style="display: none;">
+                <h3>Generated Audio:</h3>
+                <audio id="audioPlayer" controls style="width: 100%;">
+                    Your browser does not support the audio element.
+                </audio>
+                <div class="audio-controls">
+                    <button id="downloadBtn" class="download-btn">📥 Download Audio</button>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+        </main>
+
+        <footer>
+            <p>Powered by Coqui TTS and FastAPI</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
